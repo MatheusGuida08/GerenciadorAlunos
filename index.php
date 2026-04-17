@@ -1,14 +1,12 @@
 <?php
 session_start();
-define("TOTAL_AULAS", 40); // Base para cálculo de frequência
+define("TOTAL_AULAS", 40);
 if (!isset($_SESSION['alunos'])) {
     $_SESSION['alunos'] = [];
 }
 function calcularResultado($aluno) {
     $media = ($aluno['nota1'] + $aluno['nota2']) / 2;
     $presenca = ((TOTAL_AULAS - $aluno['faltas']) / TOTAL_AULAS) * 100;
-    
-    // Regra: Média >= 7 E Presença >= 75%
     $situacao = ($media >= 7 && $presenca >= 75) ? "Aprovado" : "Reprovado";
     
     return [
@@ -30,7 +28,6 @@ $acao = $_POST['acao'] ?? 'listar';
 $mensagem = "";
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    // Ação: Cadastrar
     if ($acao === 'cadastrar_final') {
         $mat = trim($_POST['matricula']);
         if (buscarIndexPorMatricula($mat) !== -1) {
